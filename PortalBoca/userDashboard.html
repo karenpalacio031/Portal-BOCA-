@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Usuario - BOCA Girardota</title>
+    <link rel="icon" type="image/png" href="img/logoSF.png">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dashboard-body user-dashboard">
+    <div class="dashboard-shell">
+        <aside class="dashboard-sidebar">
+            <div class="dashboard-brand">
+                <img src="img/logoSF.png" alt="Logo Boca Girardota">
+                <div>
+                    <strong>BOCA</strong>
+                    <span>Portal familiar</span>
+                </div>
+            </div>
+
+            <nav class="dashboard-nav" aria-label="Secciones usuario">
+                <button class="nav-item active" type="button" data-section="inicio">
+                    <i class="fa fa-home"></i>
+                    Inicio
+                </button>
+                <button class="nav-item" type="button" data-section="informacion">
+                    <i class="fa fa-id-card"></i>
+                    Informacion
+                </button>
+                <button class="nav-item" type="button" data-section="actualizar">
+                    <i class="fa fa-edit"></i>
+                    Actualizar datos
+                </button>
+                <button class="nav-item" type="button" data-section="pagos">
+                    <i class="fa fa-qrcode"></i>
+                    Pagos
+                </button>
+            </nav>
+
+            <button class="logout-link" type="button" onclick="logout()">
+                <i class="fa fa-sign-out-alt"></i>
+                Cerrar sesion
+            </button>
+        </aside>
+
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div>
+                    <p class="eyebrow">Bienvenido</p>
+                    <h1>Portal del acudiente</h1>
+                    <span>Consulta informacion, actualiza datos del menor y revisa el pago mensual.</span>
+                </div>
+                <div class="next-payment-card">
+                    <span>Proxima mensualidad</span>
+                    <strong>26 Jun 2026</strong>
+                    <small>Faltan 3 dias</small>
+                </div>
+            </header>
+
+            <section id="inicio" class="dashboard-section active">
+                <div class="dashboard-grid two-columns">
+                    <article class="child-summary">
+                        <div class="avatar-ring">
+                            <img src="img/logoSF.png" alt="Escudo Boca">
+                        </div>
+                        <div>
+                            <p class="eyebrow">Jugador inscrito</p>
+                            <h2>Mateo Gomez</h2>
+                            <span>SUB 14 - Entrenamiento martes y jueves</span>
+                        </div>
+                        <span class="status pending">Pago por vencer</span>
+                    </article>
+
+                    <article class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <p class="eyebrow">Recordatorio</p>
+                                <h2>Mensualidad cercana</h2>
+                            </div>
+                            <span class="pill danger">3 dias</span>
+                        </div>
+                        <p class="panel-copy">
+                            Recuerda realizar el pago antes del vencimiento. En la seccion Pagos puedes ver el QR de la cuenta.
+                        </p>
+                        <button class="primary-button compact" type="button" data-jump="pagos">
+                            <i class="fa fa-qrcode"></i>
+                            Ver QR
+                        </button>
+                    </article>
+                </div>
+
+                <div class="stats-grid user-stats">
+                    <article class="stat-card success">
+                        <span>Estado deportivo</span>
+                        <strong>Activo</strong>
+                        <small>Inscripcion completa</small>
+                    </article>
+                    <article class="stat-card">
+                        <span>Categoria</span>
+                        <strong>SUB 14</strong>
+                        <small>Grupo formativo</small>
+                    </article>
+                    <article class="stat-card warning">
+                        <span>Mensualidad</span>
+                        <strong>$120.000</strong>
+                        <small>Vence pronto</small>
+                    </article>
+                </div>
+            </section>
+
+            <section id="informacion" class="dashboard-section">
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">Consulta</p>
+                            <h2>Informacion del menor</h2>
+                        </div>
+                    </div>
+                    <div class="info-grid">
+                        <div>
+                            <span>Nombre completo</span>
+                            <strong>Mateo Gomez Ramirez</strong>
+                        </div>
+                        <div>
+                            <span>Documento</span>
+                            <strong>1.234.567.890</strong>
+                        </div>
+                        <div>
+                            <span>Fecha de nacimiento</span>
+                            <strong>14/08/2012</strong>
+                        </div>
+                        <div>
+                            <span>Categoria</span>
+                            <strong>SUB 14</strong>
+                        </div>
+                        <div>
+                            <span>Acudiente</span>
+                            <strong>Laura Gomez</strong>
+                        </div>
+                        <div>
+                            <span>Telefono</span>
+                            <strong>314 000 0000</strong>
+                        </div>
+                        <div>
+                            <span>EPS</span>
+                            <strong>Sura</strong>
+                        </div>
+                        <div>
+                            <span>Estado</span>
+                            <strong>Activo</strong>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="actualizar" class="dashboard-section">
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">Edicion</p>
+                            <h2>Actualizar informacion del menor</h2>
+                        </div>
+                    </div>
+                    <form class="profile-form">
+                        <label>
+                            Nombre completo
+                            <input type="text" value="Mateo Gomez Ramirez">
+                        </label>
+                        <label>
+                            Documento
+                            <input type="text" value="1.234.567.890">
+                        </label>
+                        <label>
+                            Fecha de nacimiento
+                            <input type="date" value="2012-08-14">
+                        </label>
+                        <label>
+                            EPS
+                            <input type="text" value="Sura">
+                        </label>
+                        <label>
+                            Nombre del acudiente
+                            <input type="text" value="Laura Gomez">
+                        </label>
+                        <label>
+                            Telefono del acudiente
+                            <input type="tel" value="3140000000">
+                        </label>
+                        <label class="full-width">
+                            Observaciones medicas
+                            <textarea rows="4" placeholder="Alergias, medicamentos o recomendaciones importantes"></textarea>
+                        </label>
+                        <div class="form-actions">
+                            <button class="soft-button" type="reset">Cancelar</button>
+                            <button class="primary-button" type="submit">
+                                <i class="fa fa-save"></i>
+                                Guardar cambios
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <section id="pagos" class="dashboard-section">
+                <div class="dashboard-grid payment-layout">
+                    <article class="panel qr-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <p class="eyebrow">Pago mensual</p>
+                                <h2>QR de la cuenta</h2>
+                            </div>
+                            <span class="pill warning">Pendiente</span>
+                        </div>
+                        <div class="qr-placeholder" aria-label="QR de pago de ejemplo">
+                            <div></div>
+                            <span>QR</span>
+                        </div>
+                        <p class="panel-copy">
+                            Escanea el codigo desde tu app bancaria y envia el comprobante al club.
+                        </p>
+                    </article>
+
+                    <article class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <p class="eyebrow">Detalle</p>
+                                <h2>Mensualidad actual</h2>
+                            </div>
+                        </div>
+                        <div class="payment-detail">
+                            <div>
+                                <span>Jugador</span>
+                                <strong>Mateo Gomez</strong>
+                            </div>
+                            <div>
+                                <span>Valor</span>
+                                <strong>$120.000</strong>
+                            </div>
+                            <div>
+                                <span>Vencimiento</span>
+                                <strong>26/06/2026</strong>
+                            </div>
+                            <div>
+                                <span>Estado</span>
+                                <strong class="text-warning-custom">Por vencer</strong>
+                            </div>
+                        </div>
+                        <div class="reminder-box">
+                            <i class="fa fa-bell"></i>
+                            <div>
+                                <strong>Aviso del portal</strong>
+                                <span>Cuando falten pocos dias, este panel mostrara el recordatorio de pago.</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const navButtons = document.querySelectorAll(".nav-item");
+        const sections = document.querySelectorAll(".dashboard-section");
+
+        function activateSection(id) {
+            navButtons.forEach((item) => item.classList.toggle("active", item.dataset.section === id));
+            sections.forEach((section) => section.classList.toggle("active", section.id === id));
+        }
+
+        navButtons.forEach((button) => {
+            button.addEventListener("click", () => activateSection(button.dataset.section));
+        });
+
+        document.querySelectorAll("[data-jump]").forEach((button) => {
+            button.addEventListener("click", () => activateSection(button.dataset.jump));
+        });
+
+        document.querySelector(".profile-form").addEventListener("submit", (event) => {
+            event.preventDefault();
+            alert("Informacion actualizada correctamente.");
+        });
+
+        function logout() {
+            window.location.href = "loginUser.html";
+        }
+    </script>
+</body>
+
+</html>

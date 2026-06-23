@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - BOCA Girardota</title>
+    <link rel="icon" type="image/png" href="img/logoSF.png">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dashboard-body admin-dashboard">
+    <div class="dashboard-shell">
+        <aside class="dashboard-sidebar">
+            <div class="dashboard-brand">
+                <img src="img/logoSF.png" alt="Logo Boca Girardota">
+                <div>
+                    <strong>BOCA</strong>
+                    <span>Panel administrativo</span>
+                </div>
+            </div>
+
+            <nav class="dashboard-nav" aria-label="Secciones admin">
+                <button class="nav-item active" type="button" data-section="resumen">
+                    <i class="fa fa-chart-line"></i>
+                    Resumen
+                </button>
+                <button class="nav-item" type="button" data-section="inscripciones">
+                    <i class="fa fa-clipboard-list"></i>
+                    Inscripciones
+                </button>
+                <button class="nav-item" type="button" data-section="grupos">
+                    <i class="fa fa-users"></i>
+                    Grupos SUB
+                </button>
+                <button class="nav-item" type="button" data-section="pagos">
+                    <i class="fa fa-credit-card"></i>
+                    Pagos
+                </button>
+                <button class="nav-item" type="button" data-section="recordatorios">
+                    <i class="fa fa-bell"></i>
+                    Recordatorios
+                </button>
+            </nav>
+
+            <button class="logout-link" type="button" onclick="logout()">
+                <i class="fa fa-sign-out-alt"></i>
+                Cerrar sesion
+            </button>
+        </aside>
+
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div>
+                    <p class="eyebrow">Gestion del club</p>
+                    <h1>Dashboard administrativo</h1>
+                    <span>Control de inscripciones, grupos, mensualidades y avisos.</span>
+                </div>
+                <div class="header-actions">
+                    <button class="soft-button" type="button">
+                        <i class="fa fa-download"></i>
+                        Exportar
+                    </button>
+                    <button class="primary-button" type="button">
+                        <i class="fa fa-plus"></i>
+                        Nuevo jugador
+                    </button>
+                </div>
+            </header>
+
+            <section id="resumen" class="dashboard-section active">
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <span>Inscritos activos</span>
+                        <strong>86</strong>
+                        <small>12 nuevos este mes</small>
+                    </article>
+                    <article class="stat-card warning">
+                        <span>Pagos pendientes</span>
+                        <strong>14</strong>
+                        <small>Enviar recordatorio</small>
+                    </article>
+                    <article class="stat-card success">
+                        <span>Pagos al dia</span>
+                        <strong>72</strong>
+                        <small>84% de cumplimiento</small>
+                    </article>
+                    <article class="stat-card">
+                        <span>Grupos registrados</span>
+                        <strong>5</strong>
+                        <small>SUB 10 a SUB 16</small>
+                    </article>
+                </div>
+
+                <div class="dashboard-grid two-columns">
+                    <article class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <p class="eyebrow">Prioridad</p>
+                                <h2>Mensualidades por vencer</h2>
+                            </div>
+                            <span class="pill danger">7 dias</span>
+                        </div>
+                        <div class="payment-list">
+                            <div class="payment-row">
+                                <div>
+                                    <strong>Mateo Gomez</strong>
+                                    <span>SUB 14 - acudiente: Laura Gomez</span>
+                                </div>
+                                <span class="status pending">Faltan 3 dias</span>
+                            </div>
+                            <div class="payment-row">
+                                <div>
+                                    <strong>Santiago Perez</strong>
+                                    <span>SUB 16 - acudiente: Carlos Perez</span>
+                                </div>
+                                <span class="status late">En mora</span>
+                            </div>
+                            <div class="payment-row">
+                                <div>
+                                    <strong>Emiliano Ruiz</strong>
+                                    <span>SUB 12 - acudiente: Diana Ruiz</span>
+                                </div>
+                                <span class="status pending">Faltan 5 dias</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <p class="eyebrow">Actividad</p>
+                                <h2>Ultimas inscripciones</h2>
+                            </div>
+                            <span class="pill">Hoy</span>
+                        </div>
+                        <div class="timeline">
+                            <div>
+                                <strong>Juan David Marin</strong>
+                                <span>Asignado a SUB 13</span>
+                            </div>
+                            <div>
+                                <strong>Nicolas Herrera</strong>
+                                <span>Pendiente por documento EPS</span>
+                            </div>
+                            <div>
+                                <strong>Samuel Ortega</strong>
+                                <span>Pago inicial confirmado</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="inscripciones" class="dashboard-section">
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">Registro</p>
+                            <h2>Inscripciones de jugadores</h2>
+                        </div>
+                        <button class="primary-button compact" type="button">
+                            <i class="fa fa-user-plus"></i>
+                            Agregar
+                        </button>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="dashboard-table">
+                            <thead>
+                                <tr>
+                                    <th>Jugador</th>
+                                    <th>Edad</th>
+                                    <th>Grupo</th>
+                                    <th>Acudiente</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Mateo Gomez</td>
+                                    <td>13</td>
+                                    <td>SUB 14</td>
+                                    <td>Laura Gomez</td>
+                                    <td><span class="status approved">Completa</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Nicolas Herrera</td>
+                                    <td>11</td>
+                                    <td>SUB 12</td>
+                                    <td>Andres Herrera</td>
+                                    <td><span class="status pending">Pendiente</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Santiago Perez</td>
+                                    <td>15</td>
+                                    <td>SUB 16</td>
+                                    <td>Carlos Perez</td>
+                                    <td><span class="status approved">Completa</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="grupos" class="dashboard-section">
+                <div class="section-title-row">
+                    <div>
+                        <p class="eyebrow">Categorias</p>
+                        <h2>Grupos SUB registrados</h2>
+                    </div>
+                    <button class="primary-button compact" type="button">
+                        <i class="fa fa-plus"></i>
+                        Nuevo grupo
+                    </button>
+                </div>
+
+                <div class="groups-grid">
+                    <article class="group-card">
+                        <div>
+                            <span class="group-badge">SUB 16</span>
+                            <h3>Competencia mayor</h3>
+                            <p>24 jugadores activos</p>
+                        </div>
+                        <strong>84%</strong>
+                        <small>pagos al dia</small>
+                    </article>
+                    <article class="group-card">
+                        <div>
+                            <span class="group-badge">SUB 14</span>
+                            <h3>Formacion avanzada</h3>
+                            <p>19 jugadores activos</p>
+                        </div>
+                        <strong>79%</strong>
+                        <small>pagos al dia</small>
+                    </article>
+                    <article class="group-card">
+                        <div>
+                            <span class="group-badge">SUB 12</span>
+                            <h3>Base deportiva</h3>
+                            <p>22 jugadores activos</p>
+                        </div>
+                        <strong>91%</strong>
+                        <small>pagos al dia</small>
+                    </article>
+                    <article class="group-card add-group">
+                        <i class="fa fa-plus-circle"></i>
+                        <h3>Agregar nueva SUB</h3>
+                        <p>Crea el grupo cuando se abra una nueva categoria.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section id="pagos" class="dashboard-section">
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">Mensualidades</p>
+                            <h2>Control de pagos</h2>
+                        </div>
+                        <span class="pill">Junio 2026</span>
+                    </div>
+
+                    <div class="payment-list">
+                        <div class="payment-row">
+                            <div>
+                                <strong>Mateo Gomez</strong>
+                                <span>Valor: $120.000 - vence 26/06/2026</span>
+                            </div>
+                            <span class="status pending">Por vencer</span>
+                        </div>
+                        <div class="payment-row">
+                            <div>
+                                <strong>Santiago Perez</strong>
+                                <span>Valor: $120.000 - vencio 20/06/2026</span>
+                            </div>
+                            <span class="status late">En mora</span>
+                        </div>
+                        <div class="payment-row">
+                            <div>
+                                <strong>Samuel Ortega</strong>
+                                <span>Valor: $120.000 - pagado 02/06/2026</span>
+                            </div>
+                            <span class="status approved">Pagado</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="recordatorios" class="dashboard-section">
+                <div class="dashboard-grid two-columns">
+                    <article class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <p class="eyebrow">Avisos automaticos</p>
+                                <h2>Recordatorios de mensualidad</h2>
+                            </div>
+                            <span class="pill warning">Activo</span>
+                        </div>
+                        <p class="panel-copy">
+                            La pagina puede mostrar alertas cuando el usuario entre al portal. Para enviar mensajes reales
+                            por correo o WhatsApp sin que la pagina este abierta, se necesita conectar un backend.
+                        </p>
+                        <div class="reminder-box">
+                            <i class="fa fa-bell"></i>
+                            <div>
+                                <strong>Plantilla sugerida</strong>
+                                <span>Hola, recuerda que la mensualidad de {jugador} vence el {fecha}. Puedes pagar desde el portal.</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <p class="eyebrow">Programacion</p>
+                                <h2>Reglas del aviso</h2>
+                            </div>
+                        </div>
+                        <div class="settings-list">
+                            <label>
+                                <span>Dias antes del vencimiento</span>
+                                <input type="number" value="5" min="1" max="15">
+                            </label>
+                            <label>
+                                <span>Repetir aviso si esta en mora</span>
+                                <input type="checkbox" checked>
+                            </label>
+                            <label>
+                                <span>Canal preferido</span>
+                                <select>
+                                    <option>Correo electronico</option>
+                                    <option>WhatsApp</option>
+                                    <option>Notificacion del portal</option>
+                                </select>
+                            </label>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.querySelectorAll(".nav-item").forEach((button) => {
+            button.addEventListener("click", () => {
+                document.querySelectorAll(".nav-item").forEach((item) => item.classList.remove("active"));
+                document.querySelectorAll(".dashboard-section").forEach((section) => section.classList.remove("active"));
+                button.classList.add("active");
+                document.getElementById(button.dataset.section).classList.add("active");
+            });
+        });
+
+        function logout() {
+            window.location.href = "loginAdmin.html";
+        }
+    </script>
+</body>
+
+</html>
